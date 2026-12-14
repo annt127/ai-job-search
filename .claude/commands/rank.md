@@ -28,6 +28,7 @@ Follow these steps **in order**.
 5. Read the scoring framework and profile **once**:
    - `.claude/skills/job-application-assistant/04-job-evaluation.md`
    - `.claude/skills/job-application-assistant/01-candidate-profile.md`
+   - `job_scraper/profile.local.md` if it exists (gitignored personal preferences: commute, hours, roles to skip). Apply its limits when scoring, and never copy its contents into any committed file.
 
 State how many jobs will be ranked before proceeding.
 
