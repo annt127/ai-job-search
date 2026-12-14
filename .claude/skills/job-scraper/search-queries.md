@@ -1,75 +1,118 @@
 # Search Queries for Job Scraper
 
-<!-- SETUP: Customize these queries based on your skills, target roles, and location -->
+Search profile: **mental health advocacy, peer work and lived-experience roles in
+Melbourne, Victoria, Australia.** Part-time preferred; on-site or hybrid preferred
+(remote is fine but not the goal).
+
+Plain-language guide: [`docs/advocacy-search-guide.md`](../../../docs/advocacy-search-guide.md).
+
+> **Personal details do not go in this file.** It is committed to the repo. Your own
+> preferences (commute area, hours, roles to skip, CV notes) go in
+> `job_scraper/profile.local.md`, which git ignores. Copy
+> `templates/profile.local.example.md` to start one. `/scrape` reads it if it exists.
 
 ## Search Sites
 
-Primary (your market's job boards - scaffold one with `/add-portal`):
-- **[YOUR_JOB_BOARD]** - your market's largest general job board
-- **linkedin.com/jobs** - LinkedIn job listings (filter: [YOUR_COUNTRY] / [YOUR_CITY])
-- **[YOUR_INDUSTRY_JOB_BOARD]** - a niche/industry board for your field (optional)
-- **[YOUR_ADDITIONAL_JOB_BOARD]** - another major board for your market (optional)
+None of the Australian boards below has a CLI in `.agents/skills/`, so `/scrape` reaches
+them through the **WebSearch fallback** (Step 1c) using the `site:` queries in this file,
+then opens individual postings with WebFetch. That keeps volume to a handful of page
+loads per run and avoids scraping the boards directly, which SEEK's and Indeed's terms
+do not allow.
 
-Secondary (company career pages via Google):
-- Direct Google searches with `site:` filters for known target companies
+Primary:
+- **ethicaljobs.com.au** - community-sector board; most Melbourne peer and lived-experience roles appear here
+- **seek.com.au** (also served as au.seek.com) - Australia's largest general board
+- **au.indeed.com** - aggregates SEEK, health-service career sites and smaller boards
+- **careers.vic.gov.au** - Victorian public sector, including public mental health services
+
+Secondary (employer career sites seen in the first sample run, December 2026):
+- careers.alfredhealth.org.au (Alfred / Bayside Health)
+- careers.thermh.org.au (Royal Melbourne Hospital, incl. youth mental health)
+- career.mindaustralia.org.au (Mind Australia)
+
+LinkedIn: the `linkedin-search` CLI works for Australia with
+`-l "Melbourne, Victoria, Australia"`, but it is personal-use only under LinkedIn's terms.
+Use it occasionally, not on a schedule.
+
+## Role vocabulary
+
+Victorian services use several titles for the same kind of job. Search all of them:
+
+| Family | Titles to search |
+|---|---|
+| Peer work | peer support worker, peer worker, consumer peer worker, consumer peer support worker, peer recovery worker, peer practitioner, peer navigator |
+| Lived experience | lived experience worker, lived and living experience, LEW (Victorian award level, e.g. "LEW Level 3") |
+| Advocacy | mental health advocate, consumer advocate, independent mental health advocate, systemic advocacy, self-advocacy |
+| Consumer voice | consumer consultant, consumer participation, consumer representative, lived experience engagement |
+| Adjacent (lower priority) | carer peer worker (needs carer experience), AOD peer worker, community mental health support worker |
+
+Skip: roles that require registration as a nurse, psychologist or social worker, and
+"support worker" NDIS jobs that do not mention peer or lived experience (they are
+personal-care roles, not peer roles).
 
 ## Query Categories
 
-Queries are grouped by priority. Each query should be combined with your location terms (e.g. your city, region, or metro area) where the site supports it.
-
-### Priority 1: [YOUR_PRIMARY_ROLE_TYPE]
-
-These match your strongest and most desired career direction.
+### Priority 1: Peer and lived-experience roles
 
 ```
-site:[YOUR_JOB_BOARD] "[YOUR_PRIMARY_JOB_TITLE]" [YOUR_CITY]
-site:[YOUR_JOB_BOARD] "[YOUR_KEY_SKILL]" [YOUR_CITY]
-site:linkedin.com/jobs "[YOUR_PRIMARY_JOB_TITLE]" [YOUR_COUNTRY]
+site:ethicaljobs.com.au "peer worker" OR "peer support worker" Melbourne
+site:ethicaljobs.com.au "lived experience" mental health Melbourne
+site:seek.com.au "peer support worker" mental health Melbourne part time
+site:au.indeed.com "peer support worker" Melbourne VIC
+site:careers.vic.gov.au "consumer peer" OR "lived experience" part-time
 ```
 
-### Priority 2: [YOUR_DOMAIN_EXPERTISE]
-
-These match your domain expertise.
+### Priority 2: Advocacy and consumer voice
 
 ```
-site:[YOUR_JOB_BOARD] [YOUR_DOMAIN_KEYWORD_1] [YOUR_CITY] OR [YOUR_REGION]
-site:[YOUR_JOB_BOARD] [YOUR_DOMAIN_KEYWORD_2] [YOUR_COUNTRY]
-site:linkedin.com/jobs [YOUR_DOMAIN_KEYWORD_1] [YOUR_CITY] [YOUR_COUNTRY]
+site:ethicaljobs.com.au "mental health advocate" OR "consumer advocate" Melbourne
+site:ethicaljobs.com.au "consumer consultant" OR "consumer participation" Victoria
+site:seek.com.au "lived experience" advocacy Melbourne
+site:au.indeed.com "consumer consultant" OR "lived experience" Melbourne VIC
 ```
 
-### Priority 3: [YOUR_ADJACENT_ROLE_TYPE]
-
-Adjacent roles you could pivot into.
+### Priority 3: Employer career sites
 
 ```
-site:[YOUR_JOB_BOARD] "[YOUR_ADJACENT_TITLE_1]" [YOUR_KEY_SKILL] [YOUR_CITY]
-site:[YOUR_JOB_BOARD] "[YOUR_ADJACENT_TITLE_2]" [YOUR_KEY_SKILL] [YOUR_CITY]
+site:careers.alfredhealth.org.au "consumer peer worker"
+site:careers.thermh.org.au "peer worker" OR "peer support worker"
+site:career.mindaustralia.org.au peer Melbourne
 ```
 
-### Priority 4: Broader Technical / Consulting
-
-Wider net for general technical roles.
+### Priority 4: Adjacent roles
 
 ```
-site:[YOUR_JOB_BOARD] [YOUR_KEY_SKILL] developer [YOUR_CITY]
-site:linkedin.com/jobs "[YOUR_KEY_SKILL] developer" [YOUR_CITY]
-site:[YOUR_JOB_BOARD] "technical consultant" [YOUR_DOMAIN] [YOUR_CITY]
+site:ethicaljobs.com.au "AOD peer" OR "peer navigator" Melbourne
+site:seek.com.au "peer navigator" OR "recovery coach" Melbourne
 ```
 
 ## Location Filter
 
-When evaluating results, verify the job location is within reasonable commute distance from your home. Define acceptable areas:
-- [YOUR_CITY] and surrounding areas
-- [ACCEPTABLE_AREA_1]
-- [ACCEPTABLE_AREA_2]
-- [BORDERLINE_AREA] (borderline - ~X min by transit)
-- [TOO_FAR_AREA] (too far)
+Melbourne metropolitan area. Your exact commute limit belongs in
+`job_scraper/profile.local.md` (`Commute:` line). Without one, mark anything outside
+metro Melbourne (for example Geelong, Ballarat, Bendigo) as "outside area" rather than
+dropping it.
+
+## Work Type Filter
+
+- Part-time, or full-time with an EFT below 1.0 (Victorian health services write
+  hours as "0.4 EFT", "0.8 EFT", "64 hours per fortnight"), ranks higher.
+- Full-time-only roles: keep, but mark "full-time".
+- Note on-site / hybrid / remote when the posting says so.
 
 ## Date Filter
 
-Only include jobs posted within the last 14 days, or with an application deadline that has not yet passed. If a posting date cannot be determined, include it but flag as "date unknown".
+Only include jobs posted within the last 14 days, or with a closing date that has not yet
+passed.
+
+**Search engines keep expired ads.** In the first sample run, 3 of 5 postings opened
+were already closed (Ethical Jobs shows "This ad has expired"; employer sites show
+"not available at this time"). Always open the posting and confirm it still accepts
+applications before listing it. If the page gives no closing date and no expiry notice,
+list it as "open - closing date not stated".
 
 ## Adapting Queries
 
-If the user specifies a focus area, select queries from the matching category and also generate 2-3 custom queries for that focus. For example:
-- "/scrape [focus_area]" -> relevant category queries + custom focus-specific queries
+- `/scrape advocacy` - Priority 2 plus 2-3 custom advocacy queries.
+- `/scrape peer` - Priority 1 plus 2-3 custom peer-work queries.
+- `/scrape broad` - all four categories.

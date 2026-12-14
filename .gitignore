@@ -61,6 +61,10 @@ documents/references/**
 documents/applications/**
 !documents/**/.gitkeep
 
+# Personal search profile (preferences, commute area, CV notes) - see
+# templates/profile.local.example.md. Any *.local.md file stays on your machine.
+*.local.md
+
 # Personal job search tracking
 job_search_tracker.csv
 

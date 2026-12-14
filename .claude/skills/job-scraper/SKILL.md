@@ -40,6 +40,7 @@ Optional arguments:
 1. Read `job_scraper/seen_jobs.json` (create if missing - start with `{"seen": {}}`)
 2. Read `job_search_tracker.csv` to extract already-applied companies+roles
 3. Read `search-queries.md` (this directory) for the search strategy
+4. Read `job_scraper/profile.local.md` if it exists. It is the user's gitignored personal profile (commute, hours, roles to skip; template in `templates/profile.local.example.md`). Use it to filter and mark results. Never copy its contents into a committed file.
 
 ### Step 1: Search
 
@@ -164,6 +165,7 @@ If the user decides to apply to any job, add a row to `job_search_tracker.csv`.
 1. **Never fabricate job postings.** Only present jobs from actual CLI search/detail output or WebSearch/WebFetch results.
 2. **Respect deduplication.** Always check seen_jobs.json AND job_search_tracker.csv before presenting.
 3. **Focus on configured geographic area.** Skip jobs that require relocation or are clearly outside commute range.
-4. **Only open positions.** Skip postings with expired deadlines or those marked as closed.
+4. **Only open positions.** Skip postings with expired deadlines or those marked as closed. Search engines keep expired ads, so open a WebSearch hit and confirm it still accepts applications before presenting it.
 5. **Be efficient with detail fetches.** Don't run `detail` or WebFetch on every search hit — pre-filter by title/snippet, then fetch only promising matches.
 6. **Parallel searches.** Run portal CLI searches in parallel; use WebSearch only for gaps the CLIs don't cover.
+7. **Never apply.** This skill finds and lists jobs only. It never submits an application or fills in an application form.
